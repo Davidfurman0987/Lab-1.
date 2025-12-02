@@ -1,0 +1,135 @@
+David, [2 груд. 2025 р., 09:25:04]:
+<label for="next-car">
+                        <i class="fas fa-car-side"></i> Ваша наступна машина буде:
+                    </label>
+                    <select id="next-car" name="next_car">
+                        <option value="" selected disabled>Оберіть варіант</option>
+                        <option value="tesla_again">Знову Tesla</option>
+                        <option value="other_ev">Інший електромобіль</option>
+                        <option value="hybrid">Гібрид</option>
+                        <option value="ice">Бензиновий автомобіль</option>
+                        <option value="not_sure">Ще не визначився</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <!-- Кнопки управління -->
+            <div class="survey-controls">
+                <button type="button" class="btn-prev" onclick="prevSection()" disabled>
+                    <i class="fas fa-arrow-left"></i> Назад
+                </button>
+                
+                <button type="button" class="btn-next" onclick="nextSection()">
+                    Далі <i class="fas fa-arrow-right"></i>
+                </button>
+                
+                <button type="reset" class="btn-reset">
+                    <i class="fas fa-trash-alt"></i> Очистити форму
+                </button>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Відправити відгук
+                </button>
+            </div>
+        </form>
+
+        <div class="survey-footer">
+            <div class="privacy-notice">
+                <h3><i class="fas fa-shield-alt"></i> Конфіденційність</h3>
+                <p>Ваші відповіді анонімні та будуть використані лише для статистики. 
+                Email потрібен лише для підтвердження. Ми не передаємо дані третім особам.</p>
+            </div>
+            
+            <div class="survey-stats">
+                <h3><i class="fas fa-chart-line"></i> Статистика опитування</h3>
+                <ul>
+                    <li><i class="fas fa-users"></i> Вже взяли участь: 847 осіб</li>
+                    <li><i class="fas fa-car"></i> Власників Tesla: 412</li>
+                    <li><i class="fas fa-star"></i> Середня оцінка: 4.3/5</li>
+                    <li><i class="fas fa-percentage"></i> Рекомендують: 89%</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="survey-footer-bottom">
+        <p>&copy; 2025 Tesla Model 3 Survey | Фурман Давид, група 207</p>
+        <p>Опитування є частиною лабораторної роботи з веб-технологій</p>
+    </footer>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 5;
+        const form = document.getElementById('tesla-survey');
+        const ownershipRadio = document.querySelectorAll('input[name="ownership"]');
+        const ownerDetails = document.getElementById('owner-details');
+
+        // Показати/приховати деталі для власників
+        ownershipRadio.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'owner') {
+                    ownerDetails.style.display = 'block';
+                    document.getElementById('ownership-time').setAttribute('required', 'required');
+                } else {
+                    ownerDetails.style.display = 'none';
+                    document.getElementById('ownership-time').removeAttribute('required');
+                }
+            });
+        });
+
+        // Навігація по секціях
+        function nextSection() {
+            if (currentSection < totalSections) {
+                currentSection++;
+                updateProgress();
+            }
+        }
+
+        function prevSection() {
+            if (currentSection > 1) {
+                currentSection--;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progressBar = document.querySelector('.progress');
+            const progressText = document.querySelector('.progress-text');
+
+David, [2 груд. 2025 р., 09:25:04]:
+const prevBtn = document.querySelector('.btn-prev');
+            const nextBtn = document.querySelector('.btn-next');
+            
+            const progress = (currentSection / totalSections) * 100;
+            progressBar.style.width = ${progress}%;
+            progressText.textContent = Крок ${currentSection} з ${totalSections};
+            
+            prevBtn.disabled = currentSection === 1;
+            nextBtn.textContent = currentSection === totalSections ? 
+                'Завершити' : Далі <i class="fas fa-arrow-right"></i>;
+            
+            if (currentSection === totalSections) {
+                nextBtn.setAttribute('onclick', 'form.submit()');
+            } else {
+                nextBtn.setAttribute('onclick', 'nextSection()');
+            }
+            
+            // Прокрутка до початку форми
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Валідація при відправці
+        form.addEventListener('submit', function(e) {
+            const experience = document.getElementById('experience');
+            if (experience.value.length < 50) {
+                e.preventDefault();
+                alert('Будь ласка, розкажіть про ваш досвід більш детально (мінімум 50 символів).');
+                experience.focus();
+                return;
+            }
+            
+            alert('Дякуємо за вашу участь в опитуванні! Ваш відгук буде опублікований після модерації.');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<button type="button" class="social-btn google">
+                    <i class="fab fa-google"></i> Google
+                </button>
+                <button type="button" class="social-btn facebook">
+                    <i class="fab fa-facebook"></i> Facebook
+                </button>
+            </div>
+
+            <div class="auth-features">
+                <h3><i class="fas fa-gift"></i> Переваги клубу:</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Ексклюзивні огляди</li>
+                    <li><i class="fas fa-check-circle"></i> Тест-драйви</li>
+                    <li><i class="fas fa-check-circle"></i> Знижки на аксесуари</li>
+                    <li><i class="fas fa-check-circle"></i> Спільнота власників</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="auth-footer">
+        <p>&copy; 2025 Tesla Model 3 Fan Club | Тільки для справжніх фанатів</p>
+        <p>Усі права захищені. Tesla ® є зареєстрованою торговою маркою Tesla, Inc.</p>
+    </footer>
+
+    <script>
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.nextElementSibling.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>
